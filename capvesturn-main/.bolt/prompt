@@ -1,0 +1,508 @@
+1. Project Overview
+Purpose
+
+Build a multi-asset trading platform similar to Groww, enabling users to trade stocks, ETFs, mutual funds, and optionally crypto, with real-time market data, order execution, portfolio tracking, social features, and KYC compliance.
+
+Platforms
+
+iOS / Android mobile apps
+
+Web application
+
+Backend services (Supabase + custom microservices)
+
+Tech Stack
+
+Backend: Supabase (Auth, DB, Storage), Edge Functions
+
+Market Data: External API (e.g., AlphaVantage, Finnhub, NSE/BSE feeds)
+
+Payments: Razorpay/Stripe/UPI
+
+Realtime: Supabase Realtime / WebSockets
+
+Frontend: Flutter or React
+
+Security: OAuth, JWT, AES-encrypted sensitive data
+
+2. User Roles
+Role	Description
+Guest	Can browse marketing pages.
+User	Can trade after KYC; manage portfolio.
+Admin	Manage assets, users, approvals, reports.
+Compliance Officer	Handles KYC/AML checks.
+Broker Integration	External execution API role.
+3. High-Level Modules
+
+User Authentication & Profiles
+
+KYC / Compliance
+
+Asset Catalog & Market Data
+
+Wallets / Ledger System
+
+Orders & Execution
+
+Trades & Reports
+
+Portfolio & Holdings
+
+Analytics & P&L
+
+Payments (Deposit / Withdraw)
+
+Notifications & Alerts
+
+Watchlist & Search
+
+Social / Community Features
+
+Customer Support / Helpdesk
+
+Admin Panel
+
+Security, Audit Trails & Logs
+
+System Integrations
+
+4. Module-wise Requirements
+4.1. User Authentication & Profiles
+Features:
+
+Signup/login with email/phone
+
+Two-factor authentication
+
+Profile info (name, DOB, PAN, address)
+
+Preferred currency, language
+
+User risk profile questionnaire
+
+Database:
+
+auth.users
+
+profiles
+
+user_preferences
+
+Key Functions:
+
+Edit profile
+
+Verify contact details
+
+Deactivate account
+
+4.2. KYC & Compliance
+Features:
+
+PAN verification
+
+Aadhaar/OCR verification
+
+Document upload (ID, address proof)
+
+Selfie/Face match
+
+Proof-of-bank verification
+
+Risk profiling (SEBI / FATF compliance)
+
+AML flags, suspicious activity checks
+
+Database:
+
+kyc_documents
+
+kyc_verifications
+
+aml_flags
+
+States:
+
+Pending → Submitted → Verified → Rejected
+
+4.3. Asset Catalog & Market Data
+Features:
+
+Multi-asset support (Stocks, ETFs, Mutual Funds, Crypto optional)
+
+Real-time price feed
+
+OHLC candles
+
+Orderbook (Level 1/Level 2 depending on exchange)
+
+Market holidays & trading sessions
+
+Database:
+
+assets
+
+market_prices
+
+ohlc_candles
+
+orderbook_snapshots
+
+APIs:
+
+GET /markets
+
+GET /markets/{symbol}/quote
+
+GET /markets/{symbol}/candles
+
+4.4. Wallets & Ledger (Core Finance Engine)
+Features:
+
+User wallet for INR balance
+
+Transaction history
+
+Double-entry ledger for balancing
+
+Pending vs available balance
+
+Locked balance during order placement
+
+Database:
+
+wallets
+
+wallet_transactions
+
+ledger_entries
+
+Wallet flows:
+
+Deposit
+
+Withdraw
+
+Trade settlements
+
+Fees & taxes
+
+4.5. Orders & Execution
+Features:
+
+Market, Limit, Stop-Loss orders
+
+Order lifecycle:
+Created → Submitted → Filled → Partial → Cancelled → Rejected
+
+Broker-side routing (Zerodha-like APIs or alpha trading APIs)
+
+Real-time order status updates
+
+Margin checks
+
+Database:
+
+orders
+
+order_events
+
+order_executions
+
+execution_errors
+
+APIs:
+
+POST /order/place
+
+DELETE /order/{id}
+
+GET /orders
+
+4.6. Trades & Contract Notes
+Features:
+
+Store all trade fills
+
+Contract note generation (PDF)
+
+Trade summary
+
+Brokerage + govt taxes breakdown
+
+Database:
+
+trades
+
+contract_notes
+
+4.7. Portfolio & Holdings
+Features:
+
+Holding calculation (FIFO)
+
+Average buy price
+
+Unrealized/Realized P&L
+
+Consolidated portfolio view
+
+Sector breakdown
+
+Database:
+
+positions
+
+position_history
+
+portfolio_snapshots
+
+4.8. Analytics & P&L Engine
+Features:
+
+Intraday P&L
+
+Profit percentage
+
+Realized P&L report
+
+Tax P&L
+
+Investment summary
+
+Cashflow report
+
+Database:
+
+pnl_snapshots
+
+tax_reports
+
+4.9. Payments — Deposit / Withdraw
+Features:
+
+Add funds via UPI/Netbanking
+
+Withdrawals to verified bank accounts
+
+Razorpay/Stripe integration
+
+Settlement delay rules
+
+Database:
+
+payment_transactions
+
+bank_accounts
+
+4.10. Notifications & Alerts
+Types:
+
+Order executed
+
+Order cancelled
+
+Margin call
+
+Price alerts
+
+Investment reminders
+
+Delivery:
+
+Push notifications (FCM/APNS)
+
+Email alerts
+
+In-app notifications
+
+Database:
+
+notifications
+
+price_alerts
+
+4.11. Watchlist & Search
+Features:
+
+Add/remove assets
+
+Real-time refresh
+
+Multi-watchlist support
+
+Trending stocks search
+
+Database:
+
+watchlists
+
+watchlist_items
+
+4.12. Social / Community
+
+(Optional like Groww Community)
+
+Features:
+
+Community posts
+
+Comments & likes
+
+Expert insights
+
+Social trading (optional)
+
+Database:
+
+posts
+
+comments
+
+likes
+
+user_follows
+
+4.13. Customer Support / Helpdesk
+Features:
+
+Raise ticket
+
+Track status
+
+Chatbot FAQ
+
+Upload attachments
+
+Database:
+
+tickets
+
+ticket_messages
+
+4.14. Admin Panel
+Features:
+
+User management
+
+KYC approvals
+
+Trade monitoring
+
+Asset management
+
+Suspension & ban controls
+
+System health dashboard
+
+Database:
+
+admin users
+
+logs
+
+system alerts
+
+4.15. Security, Audit & Logging
+Features:
+
+Audit logs for every sensitive activity
+
+IP/device detection
+
+Fraud detection logic
+
+2FA mandatory for trading
+
+Encryption for KYC documents
+
+Database:
+
+audit_logs
+
+security_events
+
+4.16. Integrations
+Required external systems:
+
+Market Data Provider
+
+Broker/Exchange API
+
+KYC vendor
+
+Payment gateway
+
+Email/SMS provider
+
+Tax reporting system
+
+5. Non-Functional Requirements
+Performance
+
+Market feed delay < 200ms
+
+Order placement < 1s round-trip
+
+Security
+
+AES encrypted KYC data
+
+ISO/SEBI-grade security practices
+
+Strict RLS and row access policies
+
+Scalability
+
+Horizontal scaling for APIs
+
+Rate limitation per user
+
+Reliability
+
+99.9% uptime target
+
+Automatic failover for market feeds
+
+Compliance
+
+SEBI/Exchange rules
+
+AML/KYC policies
+
+Proper audit logging
+
+6. MVP Scope
+Must-have for launch:
+
+Registration + Login
+
+KYC Module
+
+Deposit/Withdraw
+
+Market Data
+
+Buy/Sell Orders
+
+Portfolio View
+
+Basic P&L
+
+Notifications
+
+Admin panel basic
+
+7. Future Enhancements
+
+Options & Futures
+
+Fractional trading
+
+Copy-trading
+
+Mutual funds SIP
+
+Robo-advisor / AI insights
+
+Advanced charts & screeners
